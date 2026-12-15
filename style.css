@@ -145,12 +145,12 @@ textarea {
   color: var(--dark-text);
 }
 
-.brand-badge {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+.brand-logo-icon {
+  display: block;
+  height: 30px;
+  width: auto;
+  flex-shrink: 0;
+  object-fit: contain;
 }
 
 .nav-list {
@@ -420,7 +420,7 @@ textarea {
   font-size: 0.975rem;
 }
 
-/* 成員介紹頁（預留樣式） */
+/* 成員介紹頁樣式 */
 .members-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -429,6 +429,8 @@ textarea {
 }
 
 .member-card {
+  display: flex;
+  flex-direction: column;
   background-color: var(--bg-card);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-md);
@@ -444,8 +446,84 @@ textarea {
   box-shadow: var(--shadow-hover);
 }
 
+.member-card > img {
+  width: 100%;
+  aspect-ratio: 399 / 501;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.member-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.05rem;
+  padding: 1.65rem 1.5rem 2.1rem;
+}
+
+.member-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.member-name {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--dark-text);
+  margin-bottom: 0.25rem;
+}
+
+.member-subname {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.member-color-dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(34, 34, 34, 0.14);
+  flex-shrink: 0;
+}
+
+.member-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.member-tag {
+  display: inline-block;
+  background-color: var(--bg-page);
+  color: var(--text-muted);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-pill);
+  padding: 0.28rem 0.72rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.member-card-footer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+
 /* 成員卡片 IG 按鈕依個人官方應援色配色 */
 .member-card .ig-link {
+  padding: 0.65rem 1.5rem;
+  font-size: 0.92rem;
   background-color: var(--ig-bg);
   color: var(--ig-text, var(--dark-text));
   border-color: var(--ig-border, var(--ig-bg));
