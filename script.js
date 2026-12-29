@@ -44,8 +44,19 @@ function initMobileNavigation() {
 }
 
 /**
- * 模組：後續微互動預留空間（成員 Modal、應援表單驗證等）
+ * 模組：成員介紹照片翻卡互動（正面成員照 <-> 背面 Lovely 角色）
  */
 function initMicroInteractions() {
-  // 預留給 team.html 成員詳細 Modal 與 contact.html 應援表單互動邏輯
+  const flipButtons = document.querySelectorAll('.member-photo-flip');
+  if (!flipButtons.length) {
+    return;
+  }
+
+  flipButtons.forEach((button) => {
+    button.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const isFlipped = button.classList.toggle('is-flipped');
+      button.setAttribute('aria-pressed', String(isFlipped));
+    });
+  });
 }

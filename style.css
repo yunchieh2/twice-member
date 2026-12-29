@@ -306,6 +306,64 @@ textarea {
   object-fit: cover;
 }
 
+/* 首頁：團名寓意與粉絲名由來（2 欄 Grid） */
+.brand-story {
+  padding: 2rem 0 2.5rem;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.story-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-soft);
+  transition: var(--transition);
+}
+
+.story-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--secondary-color);
+  box-shadow: var(--shadow-hover);
+}
+
+.story-tag {
+  display: inline-block;
+  background-color: var(--secondary-color);
+  color: var(--dark-text);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 0.85rem;
+}
+
+.story-card h3 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--dark-text);
+  margin-bottom: 0.6rem;
+}
+
+.story-lead {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 0.65rem;
+}
+
+.story-desc {
+  font-size: 0.96rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
 /* 首頁：團體簡介與里程碑數據（3 欄 Grid） */
 .intro-stats {
   padding: 2.5rem 0;
@@ -440,17 +498,79 @@ textarea {
 }
 
 .member-card:hover {
-  cursor: pointer;
   transform: translateY(-6px);
   border-color: var(--secondary-color);
   box-shadow: var(--shadow-hover);
 }
 
-.member-card > img {
+.member-photo-flip {
+  display: block;
   width: 100%;
   aspect-ratio: 399 / 501;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1000px;
+  flex-shrink: 0;
+}
+
+.member-photo-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.member-photo-flip.is-flipped .member-photo-inner {
+  transform: rotateY(180deg);
+}
+
+.member-photo-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.member-photo-front img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: top center;
+}
+
+.member-photo-back {
+  background-color: #FFFFFF;
+  transform: rotateY(180deg);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 1.75rem 1.25rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.lovely-name {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--lovely-text, var(--ig-bg, var(--dark-text)));
+}
+
+.lovely-doll-img {
+  width: 68%;
+  max-width: 190px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(34, 34, 34, 0.08));
 }
 
 .member-card-body {
@@ -545,6 +665,7 @@ textarea {
   --ig-text: #222222;
   --ig-ring: rgba(73, 192, 236, 0.35);
   --ig-glow: rgba(73, 192, 236, 0.65);
+  --lovely-text: #259FD4;
 }
 
 .member-card[data-member-id="jeongyeon"] {
@@ -552,6 +673,7 @@ textarea {
   --ig-text: #222222;
   --ig-ring: rgba(163, 213, 93, 0.38);
   --ig-glow: rgba(163, 213, 93, 0.65);
+  --lovely-text: #74AF28;
 }
 
 .member-card[data-member-id="momo"] {
@@ -559,6 +681,7 @@ textarea {
   --ig-text: #222222;
   --ig-ring: rgba(248, 165, 194, 0.4);
   --ig-glow: rgba(248, 165, 194, 0.7);
+  --lovely-text: #EC6E9B;
 }
 
 .member-card[data-member-id="sana"] {
@@ -566,6 +689,7 @@ textarea {
   --ig-text: #FFFFFF;
   --ig-ring: rgba(155, 89, 182, 0.32);
   --ig-glow: rgba(155, 89, 182, 0.6);
+  --lovely-text: #9B59B6;
 }
 
 .member-card[data-member-id="jihyo"] {
@@ -573,6 +697,7 @@ textarea {
   --ig-text: #222222;
   --ig-ring: rgba(252, 200, 155, 0.45);
   --ig-glow: rgba(252, 200, 155, 0.75);
+  --lovely-text: #E08743;
 }
 
 .member-card[data-member-id="mina"] {
@@ -580,6 +705,7 @@ textarea {
   --ig-text: #222222;
   --ig-ring: rgba(99, 210, 180, 0.38);
   --ig-glow: rgba(99, 210, 180, 0.65);
+  --lovely-text: #2DA88A;
 }
 
 .member-card[data-member-id="dahyun"] {
@@ -588,6 +714,7 @@ textarea {
   --ig-border: #D9D9D9;
   --ig-ring: rgba(225, 228, 234, 0.75);
   --ig-glow: rgba(200, 205, 215, 0.85);
+  --lovely-text: #666670;
 }
 
 .member-card[data-member-id="chaeyoung"] {
@@ -595,6 +722,7 @@ textarea {
   --ig-text: #FFFFFF;
   --ig-ring: rgba(231, 76, 60, 0.32);
   --ig-glow: rgba(231, 76, 60, 0.6);
+  --lovely-text: #E74C3C;
 }
 
 .member-card[data-member-id="tzuyu"] {
@@ -602,6 +730,7 @@ textarea {
   --ig-text: #FFFFFF;
   --ig-ring: rgba(41, 128, 185, 0.32);
   --ig-glow: rgba(41, 128, 185, 0.6);
+  --lovely-text: #2980B9;
 }
 
 /* 入坑指南與聯絡頁樣式 */
@@ -1019,6 +1148,7 @@ textarea {
     gap: 1rem;
   }
 
+  .story-grid,
   .stats-grid,
   .quick-links-grid,
   .members-grid,
